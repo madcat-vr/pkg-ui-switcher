@@ -85,11 +85,13 @@ Open a scene and change the Game view aspect to see the layouts switch.
 
 ## Scripting
 
-Every switcher derives from `MadCat.Switcher`, which exposes:
+All types are in the `MadCat.UiSwitcher` namespace.
+
+Every switcher derives from `MadCat.UiSwitcher.Switcher`, which exposes:
 
 - `CurrentStatesSet`: the selected `StatesSet`.
 - `CurrentStateId`: the ID of the active state, such as `"Portrait"` or `"LandscapeTablet"`.
 
-`MadCat.OrientationChangeHandler` provides the same detection the switchers use: `IsLandscape`, `IsPortrait`, `IsTablet`, `IsPhone`, and `GetCurrentStateId(StatesSet)`.
+`MadCat.UiSwitcher.OrientationChangeHandler` provides the same detection the switchers use: `IsLandscape`, `IsPortrait`, `IsTablet`, `IsPhone`, and `GetCurrentStateId(StatesSet)`.
 
 To support another component, subclass `Switcher` and implement `States`, `AddState`, `Write` (copy the component's values into the current state), `Use` (apply the current state to the component) and `CopyStateData`.
